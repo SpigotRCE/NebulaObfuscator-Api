@@ -6,8 +6,9 @@ A Java annotation-based API for controlling bytecode obfuscation behavior at the
 
 ## Overview
 
-The Nebula Obfuscator API gives you control over how your code is obfuscated. By annotating classes, 
-methods, and fields, you can instruct the obfuscator to preserve names, keep signatures, inline methods, encrypt resources, or compile down to native code.
+The Nebula Obfuscator API gives you control over how your code is obfuscated. By annotating classes,
+methods, and fields, you can instruct the obfuscator to preserve names, keep signatures, inline methods, encrypt
+resources, or compile down to native code.
 
 ---
 
@@ -33,7 +34,7 @@ public class MyPublicApi {
 }
 ```
 
-Use this on any class, method, or field whose name must remain stable - for example, public APIs, reflection targets, 
+Use this on any class, method, or field whose name must remain stable - for example, public APIs, reflection targets,
 or serialized fields.
 
 ---
@@ -51,14 +52,14 @@ import dev.nebulaobf.api.annotation.KeepSignature;
 public List<String> fetchItems(Map<String, Integer> params) { /*...*/ }
 ```
 
-Use this when a method's generic type information needs to survive obfuscation, such as for frameworks that rely on 
+Use this when a method's generic type information needs to survive obfuscation, such as for frameworks that rely on
 reflection to read signatures at runtime.
 
 ---
 
 ### `@InlineMethod`
 
-Marks a method as a candidate for inlining during obfuscation - the method body is inserted directly at call sites, 
+Marks a method as a candidate for inlining during obfuscation - the method body is inserted directly at call sites,
 eliminating the method call.
 
 **Targets:** Method
@@ -72,7 +73,7 @@ private int add(int a, int b) {
 }
 ```
 
-Best used on small, frequently-called utility methods where eliminating the call overhead and the method's existence 
+Best used on small, frequently-called utility methods where eliminating the call overhead and the method's existence
 improves both performance and obfuscation strength.
 
 ---
@@ -93,7 +94,7 @@ public class CriticalLogic {
 }
 ```
 
-Applying `@Native` to a class marks all of its methods for native compilation. You can also apply it to individual 
+Applying `@Native` to a class marks all of its methods for native compilation. You can also apply it to individual
 methods for selective native conversion.
 
 ---
@@ -123,7 +124,7 @@ public class CriticalLogic {
 
 ## Resource Encryption
 
-`NebulaResourceEncryption` is a stub class used to integrate resource encryption into your code. During obfuscation, 
+`NebulaResourceEncryption` is a stub class used to integrate resource encryption into your code. During obfuscation,
 the obfuscator replaces the stub's implementation with a decryption resource loader.
 
 Replace direct `getResourceAsStream` calls with the stub:
@@ -138,32 +139,32 @@ InputStream is = MyClass.class.getResourceAsStream("config.json");
 InputStream is = NebulaResourceEncryption.getResourceAsStream(MyClass.class, "config.json");
 ```
 
-The obfuscator detects these calls and replaces them with decryption logic at build time. The encryption itself is 
+The obfuscator detects these calls and replaces them with decryption logic at build time. The encryption itself is
 handled entirely by the obfuscator - no manual key management is needed.
 After obfuscation, the annotations are removed from classes and their members.
 ---
 
 ## Quick Reference
 
-| Annotation | Target               | Effect |
-|---|----------------------|---|
-| `@KeepName` | Class, Method, Field | Preserves the element's name after obfuscation |
-| `@KeepSignature` | Method               | Preserves the method's generic signature |
-| `@InlineMethod` | Method               | Inlines the method at call sites |
-| `@Native` | Type, Method         | Compiles the element to native code |
-| `@NotNative` | Method               | Excludes a method from native compilation |
+| Annotation       | Target               | Effect                                         |
+|------------------|----------------------|------------------------------------------------|
+| `@KeepName`      | Class, Method, Field | Preserves the element's name after obfuscation |
+| `@KeepSignature` | Method               | Preserves the method's generic signature       |
+| `@InlineMethod`  | Method               | Inlines the method at call sites               |
+| `@Native`        | Type, Method         | Compiles the element to native code            |
+| `@NotNative`     | Method               | Excludes a method from native compilation      |
 
 ---
 
 ## Setup
- 
-Add the full NebulaObfuscator API jar to your project so all annotations are available at compile time. However, only 
-the `resource` package needs to be **shaded** into your output jar - this ensures `NebulaResourceEncryption` works 
-correctly when running your jar pre-obfuscation during development. The annotation classes themselves are only needed 
+
+Add the full NebulaObfuscator API jar to your project so all annotations are available at compile time. However, only
+the `resource` package needs to be **shaded** into your output jar - this ensures `NebulaResourceEncryption` works
+correctly when running your jar pre-obfuscation during development. The annotation classes themselves are only needed
 at compile/obfuscation time and don't need to be bundled.
- 
+
 ### Gradle (Shadow Plugin)
- 
+
 ```groovy
 plugins {
     id "java"
@@ -199,15 +200,15 @@ build.dependsOn shadowJar
 ```
 
 ### Why only shade the resource package?
- 
-| Package | Needed at compile time | Needs to be shaded |
-|---|---|---|
-| `dev.nebulaobf.api.annotation` | ✅ (for `@KeepName`, etc.) | ❌ (consumed by the obfuscator, not at runtime) |
-| `dev.nebulaobf.api.resource` | ✅ | ✅ (stub must exist pre-obfuscation so your jar runs) |
-| `by.radioegor146.nativeobfuscator` | ✅ (for `@Native`, etc.) | ❌ (compile/obfuscation time only) |
- 
-After obfuscation runs, the obfuscator replaces the `NebulaResourceEncryption` stub with its own decryption 
-implementation and all the resources defined are encrypted, so the shaded stub is no longer present in the final 
+
+| Package                            | Needed at compile time    | Needs to be shaded                                   |
+|------------------------------------|---------------------------|------------------------------------------------------|
+| `dev.nebulaobf.api.annotation`     | ✅ (for `@KeepName`, etc.) | ❌ (consumed by the obfuscator, not at runtime)       |
+| `dev.nebulaobf.api.resource`       | ✅                         | ✅ (stub must exist pre-obfuscation so your jar runs) |
+| `by.radioegor146.nativeobfuscator` | ✅ (for `@Native`, etc.)   | ❌ (compile/obfuscation time only)                    |
+
+After obfuscation runs, the obfuscator replaces the `NebulaResourceEncryption` stub with its own decryption
+implementation and all the resources defined are encrypted, so the shaded stub is no longer present in the final
 distributed jar.
  
 ---

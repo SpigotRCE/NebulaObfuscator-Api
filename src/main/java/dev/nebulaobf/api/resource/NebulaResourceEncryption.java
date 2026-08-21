@@ -10,8 +10,10 @@ import java.io.InputStream;
 @Native public class NebulaResourceEncryption {
   /**
    * This is a stub method, it will be replaced with the actual implementation during obfuscation.
+   *
    * @param clazz the clazz loader used
-   * @param name name of the resource
+   * @param name  name of the resource
+   *
    * @return returns {@link InputStream} of the resource
    */
   public static InputStream getResourceAsStream(Class<?> clazz, String name) {

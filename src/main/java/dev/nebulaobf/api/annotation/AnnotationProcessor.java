@@ -1,9 +1,11 @@
 package dev.nebulaobf.api.annotation;
 
-import org.objectweb.asm.Type;
-import org.objectweb.asm.tree.*;
-
 import java.util.List;
+import org.objectweb.asm.Type;
+import org.objectweb.asm.tree.AnnotationNode;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FieldNode;
+import org.objectweb.asm.tree.MethodNode;
 
 public final class AnnotationProcessor {
   private AnnotationProcessor() {
