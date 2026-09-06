@@ -5,5 +5,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-@Retention(value = RetentionPolicy.CLASS) @Target(value = {ElementType.METHOD}) public @interface NotNative {
-}
+@Retention(value = RetentionPolicy.CLASS)
+@Target(value = {ElementType.METHOD})
+public @interface NotNative {}

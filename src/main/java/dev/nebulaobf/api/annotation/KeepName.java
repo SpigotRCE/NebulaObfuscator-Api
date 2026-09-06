@@ -8,8 +8,10 @@ import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldNode;
 import org.objectweb.asm.tree.MethodNode;
 
-@ObfuscationControl @Retention(RetentionPolicy.RUNTIME)
-@Target( {ElementType.TYPE, ElementType.METHOD, ElementType.FIELD}) public @interface KeepName {
+@ObfuscationControl
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.TYPE, ElementType.METHOD, ElementType.FIELD})
+public @interface KeepName {
   class Processor {
     public static boolean isAnnotated(ClassNode n) {
       return AnnotationProcessor.isAnnotated(n, KeepName.class);

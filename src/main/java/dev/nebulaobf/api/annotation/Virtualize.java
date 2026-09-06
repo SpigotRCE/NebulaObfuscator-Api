@@ -7,8 +7,10 @@ import java.lang.annotation.Target;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.MethodNode;
 
-@ObfuscationControl @Retention(RetentionPolicy.RUNTIME)
-@Target( {ElementType.TYPE, ElementType.METHOD}) public @interface Virtualize {
+@ObfuscationControl
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.TYPE, ElementType.METHOD})
+public @interface Virtualize {
   class Processor {
     public static boolean isAnnotated(ClassNode c) {
       return AnnotationProcessor.isAnnotated(c, Virtualize.class);
