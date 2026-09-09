@@ -14,7 +14,7 @@ public class NebulaResourceEncryption {
    * @param name name of the resource
    * @return returns {@link InputStream} of the resource
    */
-  public static InputStream getResourceAsStream(Class<?> clazz, String name) {
+  public static InputStream getResourceAsStream(final Class<?> clazz, final String name) {
     return clazz.getResourceAsStream(name);
   }
 }

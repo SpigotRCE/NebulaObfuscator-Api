@@ -12,11 +12,11 @@ import org.objectweb.asm.tree.MethodNode;
 @Target({ElementType.TYPE, ElementType.METHOD})
 public @interface Virtualize {
   class Processor {
-    public static boolean isAnnotated(ClassNode c) {
+    public static boolean isAnnotated(final ClassNode c) {
       return AnnotationProcessor.isAnnotated(c, Virtualize.class);
     }
 
-    public static boolean isAnnotated(MethodNode n) {
+    public static boolean isAnnotated(final MethodNode n) {
       return AnnotationProcessor.isAnnotated(n, Virtualize.class);
     }
   }

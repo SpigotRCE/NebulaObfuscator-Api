@@ -13,15 +13,15 @@ import org.objectweb.asm.tree.MethodNode;
 @Target({ElementType.TYPE, ElementType.METHOD, ElementType.FIELD})
 public @interface KeepName {
   class Processor {
-    public static boolean isAnnotated(ClassNode n) {
+    public static boolean isAnnotated(final ClassNode n) {
       return AnnotationProcessor.isAnnotated(n, KeepName.class);
     }
 
-    public static boolean isAnnotated(MethodNode n) {
+    public static boolean isAnnotated(final MethodNode n) {
       return AnnotationProcessor.isAnnotated(n, KeepName.class);
     }
 
-    public static boolean isAnnotated(FieldNode n) {
+    public static boolean isAnnotated(final FieldNode n) {
       return AnnotationProcessor.isAnnotated(n, KeepName.class);
     }
   }

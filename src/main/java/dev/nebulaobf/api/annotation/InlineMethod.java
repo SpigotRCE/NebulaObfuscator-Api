@@ -11,7 +11,7 @@ import org.objectweb.asm.tree.MethodNode;
 @Target({ElementType.TYPE, ElementType.METHOD, ElementType.FIELD})
 public @interface InlineMethod {
   class Processor {
-    public static boolean isAnnotated(MethodNode n) {
+    public static boolean isAnnotated(final MethodNode n) {
       return AnnotationProcessor.isAnnotated(n, InlineMethod.class);
     }
   }
