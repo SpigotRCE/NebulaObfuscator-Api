@@ -12,7 +12,7 @@ import org.objectweb.asm.tree.MethodNode;
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.TYPE, ElementType.METHOD, ElementType.FIELD})
 public @interface KeepName {
-  class Processor {
+  final class Processor {
     public static boolean isAnnotated(final ClassNode n) {
       return AnnotationProcessor.isAnnotated(n, KeepName.class);
     }

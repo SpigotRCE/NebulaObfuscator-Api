@@ -10,7 +10,7 @@ import org.objectweb.asm.tree.MethodNode;
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.TYPE, ElementType.METHOD, ElementType.FIELD})
 public @interface KeepSignature {
-  class Processor {
+  final class Processor {
     public static boolean isAnnotated(final MethodNode n) {
       return AnnotationProcessor.isAnnotated(n, KeepSignature.class);
     }

@@ -11,7 +11,7 @@ import org.objectweb.asm.tree.MethodNode;
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.TYPE, ElementType.METHOD})
 public @interface Virtualize {
-  class Processor {
+  final class Processor {
     public static boolean isAnnotated(final ClassNode c) {
       return AnnotationProcessor.isAnnotated(c, Virtualize.class);
     }

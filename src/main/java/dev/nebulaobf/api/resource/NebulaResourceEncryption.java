@@ -6,7 +6,7 @@ import java.io.InputStream;
 
 /** Used for resource encryption */
 @Native
-public class NebulaResourceEncryption {
+public final class NebulaResourceEncryption {
   /**
    * This is a stub method, it will be replaced with the actual implementation during obfuscation.
    *
