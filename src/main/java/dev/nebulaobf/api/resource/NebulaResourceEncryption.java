@@ -1,7 +1,6 @@
 package dev.nebulaobf.api.resource;
 
 import by.radioegor146.nativeobfuscator.Native;
-
 import java.io.InputStream;
 
 /** Used for resource encryption */
