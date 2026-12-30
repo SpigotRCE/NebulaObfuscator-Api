@@ -185,7 +185,7 @@ repositories {
 }
  
 dependencies {
-    shadow(implementation("dev.nebulaobf.api:NebulaObfuscator-Api:1.0"))
+    shadow(implementation("dev.nebulaobf.api:NebulaObfuscator-Api:1.0.1"))
 }
  
 shadowJar {
