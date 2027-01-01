@@ -15,6 +15,12 @@ dependencies {
     shadow(implementation("org.ow2.asm:asm-commons:$object_asm"))
 }
 
+// The annotations are packed into the obfuscated jar and its class loader runs on the oldest
+// runtime the obfuscator supports, so emit Java 8 bytecode regardless of the build JDK.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 8
+}
+
 shadowJar {
     configurations = [project.configurations.shadow]
     archiveClassifier.set("")
