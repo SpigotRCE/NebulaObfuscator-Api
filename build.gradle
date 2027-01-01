@@ -16,9 +16,11 @@ dependencies {
 }
 
 // The annotations are packed into the obfuscated jar and its class loader runs on the oldest
-// runtime the obfuscator supports, so emit Java 8 bytecode regardless of the build JDK.
-tasks.withType(JavaCompile).configureEach {
-    options.release = 8
+// runtime the obfuscator supports, so the whole module is compiled and published as Java 8.
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8)
+    }
 }
 
 shadowJar {

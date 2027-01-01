@@ -1,1 +1,6 @@
+plugins {
+    // Java 8 is a separate JDK, so let gradle provision it instead of requiring it on the host.
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
 rootProject.name = 'NebulaObfuscator-Api'
