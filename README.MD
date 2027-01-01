@@ -4,6 +4,18 @@ A Java annotation-based API for controlling bytecode obfuscation behavior at the
 
 ---
 
+## Building
+
+The published jar stays on Java 8 so the annotations load on any runtime: the module is compiled by
+its own Java 8 toolchain and the foojay resolver fetches that JDK, so no JDK 8 has to sit next to
+the JDK gradle itself runs on.
+
+```
+./gradlew build
+```
+
+---
+
 ## Overview
 
 The Nebula Obfuscator API gives you control over how your code is obfuscated. By annotating classes,
